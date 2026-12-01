@@ -1,4 +1,5 @@
 ﻿using Gym01.Entities;
+using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection;
 
@@ -6,9 +7,9 @@ namespace Gym01.Contexts
 {
     public class GymDbContext : DbContext
     {
-        override protected void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public GymDbContext(DbContextOptions<GymDbContext> options) : base(options)
         {
-            optionsBuilder.UseSqlServer("Server=.;Database=GymDb;Trusted_Connection=True;TrustServerCertificate=true;");
+            
         }
         protected override void OnModelCreating(ModelBuilder modelBuilder) // fluent API configurations
         {
